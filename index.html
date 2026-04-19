@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halı Yıkama V3 — 8 Tasarım Konsepti</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0F172A; color: #E2E8F0; font-family: 'Inter', sans-serif; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 48px 24px; }
+  .demo-wrap { margin-bottom: 64px; }
+  .section-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 6px; letter-spacing: -0.02em; }
+  .section-desc { font-size: 13px; color: #64748B; margin-bottom: 20px; line-height: 1.5; }
+  .demo { background: #fff; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
+
+  /* ===== DESIGN 1: Minimal Clean ===== */
+  .t1 { font-family: 'Inter', sans-serif; color: #0F172A; }
+  .t1-nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; border-bottom: 1px solid #E2E8F0; }
+  .t1-nav-logo { font-size: 18px; font-weight: 700; color: #0F172A; }
+  .t1-nav-links { display: flex; gap: 28px; }
+  .t1-nav-links a { font-size: 13px; color: #64748B; text-decoration: none; font-weight: 500; }
+  .t1-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; }
+  .t1-hero-text { padding: 64px 48px; display: flex; flex-direction: column; justify-content: center; }
+  .t1-hero-text h1 { font-size: 42px; font-weight: 300; line-height: 1.15; color: #0F172A; margin-bottom: 16px; letter-spacing: -0.03em; }
+  .t1-hero-text h1 strong { font-weight: 700; }
+  .t1-hero-text p { font-size: 15px; color: #64748B; line-height: 1.6; margin-bottom: 28px; }
+  .t1-btn { display: inline-block; padding: 14px 32px; background: #1E293B; color: #fff; font-size: 13px; font-weight: 600; border-radius: 6px; text-decoration: none; }
+  .t1-hero-img { background: linear-gradient(135deg, #F1F5F9, #E2E8F0); }
+  .t1-services { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 56px 48px; }
+  .t1-service { padding: 0 28px; border-right: 1px solid #E2E8F0; }
+  .t1-service:first-child { padding-left: 0; }
+  .t1-service:last-child { border-right: none; padding-right: 0; }
+  .t1-service-num { font-size: 48px; font-weight: 200; color: #E2E8F0; margin-bottom: 12px; }
+  .t1-service h3 { font-size: 16px; font-weight: 600; color: #0F172A; margin-bottom: 8px; }
+  .t1-service p { font-size: 13px; color: #64748B; line-height: 1.6; }
+  .t1-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 32px 48px; border-top: 1px solid #E2E8F0; }
+  .t1-stat { text-align: center; }
+  .t1-stat-num { font-size: 32px; font-weight: 700; color: #0F172A; }
+  .t1-stat-label { font-size: 12px; color: #94A3B8; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .t1-process { padding: 48px 48px; }
+  .t1-process-title { font-size: 20px; font-weight: 600; margin-bottom: 24px; color: #0F172A; }
+  .t1-process-row { display: grid; grid-template-columns: 60px 1fr 2fr; align-items: center; padding: 20px 0; border-bottom: 1px solid #F1F5F9; }
+  .t1-process-row:last-child { border-bottom: none; }
+  .t1-process-num { font-size: 14px; font-weight: 700; color: #94A3B8; }
+  .t1-process-name { font-size: 15px; font-weight: 600; color: #0F172A; }
+  .t1-process-desc { font-size: 13px; color: #64748B; }
+  .t1-testimonial { padding: 48px 80px; text-align: center; }
+  .t1-testimonial blockquote { font-size: 18px; font-style: italic; color: #64748B; line-height: 1.7; margin-bottom: 16px; }
+  .t1-testimonial-dots { display: flex; justify-content: center; gap: 6px; }
+  .t1-testimonial-dots span { width: 6px; height: 6px; border-radius: 50%; background: #CBD5E1; }
+  .t1-testimonial-dots span.active { background: #1E293B; }
+  .t1-footer { background: #F8FAFC; padding: 32px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .t1-footer-col p { font-size: 12px; color: #94A3B8; line-height: 1.6; }
+  .t1-footer-col strong { font-size: 13px; color: #64748B; display: block; margin-bottom: 4px; }
+
+  /* ===== DESIGN 2: Bold Geometric ===== */
+  .t2 { font-family: 'Space Grotesk', sans-serif; color: #0F172A; }
+  .t2-topbar { background: #0F172A; padding: 8px 40px; display: flex; justify-content: flex-end; gap: 24px; }
+  .t2-topbar span { font-size: 11px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em; }
+  .t2-nav { background: #1E293B; padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .t2-nav-logo { font-size: 16px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.08em; }
+  .t2-nav-links { display: flex; gap: 4px; }
+  .t2-nav-links a { font-size: 11px; color: #94A3B8; text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; padding: 8px 16px; border-radius: 50px; font-weight: 600; }
+  .t2-nav-links a.active { background: #fff; color: #1E293B; }
+  .t2-hero { background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); padding: 72px 48px; position: relative; overflow: hidden; }
+  .t2-hero-watermark { position: absolute; right: -20px; top: -40px; font-size: 240px; font-weight: 900; color: rgba(255,255,255,0.03); line-height: 1; }
+  .t2-hero-content { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; }
+  .t2-hero-text h1 { font-size: 52px; font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .t2-hero-text p { font-size: 14px; color: #94A3B8; margin-bottom: 28px; max-width: 480px; line-height: 1.6; }
+  .t2-hero-btn { display: inline-block; padding: 14px 36px; background: #3B82F6; color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; }
+  .t2-hero-stats { display: flex; flex-direction: column; gap: 16px; }
+  .t2-hero-stat { text-align: right; }
+  .t2-hero-stat-num { font-size: 36px; font-weight: 700; color: #fff; }
+  .t2-hero-stat-label { font-size: 10px; color: #64748B; text-transform: uppercase; letter-spacing: 0.08em; }
+  .t2-services { padding: 56px 48px; }
+  .t2-services-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #94A3B8; margin-bottom: 24px; font-weight: 700; }
+  .t2-services-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .t2-service-card { border: 2px solid #E2E8F0; padding: 28px; transition: border-color 0.2s; }
+  .t2-service-card:hover { border-color: #1E293B; }
+  .t2-service-icon { width: 44px; height: 44px; background: #1E293B; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+  .t2-service-icon .material-symbols-outlined { color: #fff; font-size: 22px; }
+  .t2-service-card h3 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #0F172A; margin-bottom: 8px; }
+  .t2-service-card p { font-size: 13px; color: #64748B; line-height: 1.5; }
+  .t2-process { background: #1E293B; padding: 56px 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .t2-process-step { position: relative; padding-top: 64px; }
+  .t2-process-num { position: absolute; top: 0; left: 0; font-size: 120px; font-weight: 900; color: rgba(255,255,255,0.04); line-height: 1; }
+  .t2-process-step h4 { font-size: 14px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; position: relative; z-index: 1; }
+  .t2-process-step p { font-size: 12px; color: #64748B; line-height: 1.5; position: relative; z-index: 1; }
+  .t2-cta-bar { background: #0F172A; padding: 28px 48px; display: flex; align-items: center; justify-content: space-between; }
+  .t2-cta-bar p { font-size: 16px; font-weight: 600; color: #fff; }
+  .t2-cta-bar a { display: inline-block; padding: 12px 28px; background: #3B82F6; color: #fff; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; }
+
+  /* ===== DESIGN 3: Organic Soft ===== */
+  .t3 { font-family: 'DM Sans', sans-serif; color: #0F172A; }
+  .t3-nav { margin: 16px 24px 0; padding: 12px 28px; background: rgba(255,255,255,0.8); backdrop-filter: blur(12px); border: 1px solid rgba(226,232,240,0.6); border-radius: 50px; display: flex; align-items: center; justify-content: space-between; }
+  .t3-nav-logo { font-size: 16px; font-weight: 700; color: #0F172A; }
+  .t3-nav-links { display: flex; gap: 20px; }
+  .t3-nav-links a { font-size: 13px; color: #64748B; text-decoration: none; font-weight: 500; }
+  .t3-nav-cta { padding: 8px 20px; background: #1E293B; color: #fff; font-size: 12px; font-weight: 600; border-radius: 50px; text-decoration: none; }
+  .t3-hero { background: linear-gradient(160deg, #EFF6FF 0%, #F0FDF4 50%, #F8FAFC 100%); padding: 72px 48px 0; text-align: center; position: relative; overflow: hidden; }
+  .t3-hero-badge { display: inline-block; padding: 6px 16px; background: rgba(59,130,246,0.1); color: #3B82F6; font-size: 11px; font-weight: 700; border-radius: 50px; margin-bottom: 16px; letter-spacing: 0.03em; }
+  .t3-hero h1 { font-size: 44px; font-weight: 700; color: #0F172A; line-height: 1.15; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .t3-hero p { font-size: 15px; color: #64748B; max-width: 500px; margin: 0 auto 28px; line-height: 1.6; }
+  .t3-hero-buttons { display: flex; justify-content: center; gap: 12px; margin-bottom: 48px; }
+  .t3-hero-btn-primary { padding: 14px 32px; background: #1E293B; color: #fff; font-size: 13px; font-weight: 600; border-radius: 50px; text-decoration: none; }
+  .t3-hero-btn-secondary { padding: 14px 32px; background: #fff; color: #0F172A; font-size: 13px; font-weight: 600; border-radius: 50px; text-decoration: none; border: 1px solid #E2E8F0; }
+  .t3-hero-wave { width: 100%; height: 48px; }
+  .t3-services { padding: 56px 48px; }
+  .t3-services-title { font-size: 28px; font-weight: 700; text-align: center; margin-bottom: 36px; color: #0F172A; }
+  .t3-services-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .t3-service-card { background: #fff; border-radius: 24px; padding: 32px 24px; text-align: center; border: 1px solid #F1F5F9; transition: box-shadow 0.3s; }
+  .t3-service-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.06); }
+  .t3-service-icon { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #DBEAFE, #D1FAE5); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+  .t3-service-icon .material-symbols-outlined { font-size: 24px; color: #1E293B; }
+  .t3-service-card h3 { font-size: 16px; font-weight: 700; color: #0F172A; margin-bottom: 8px; }
+  .t3-service-card p { font-size: 13px; color: #64748B; line-height: 1.5; }
+  .t3-process { padding: 48px 48px; text-align: center; }
+  .t3-process-title { font-size: 24px; font-weight: 700; color: #0F172A; margin-bottom: 36px; }
+  .t3-process-path { display: flex; align-items: center; justify-content: center; gap: 0; }
+  .t3-process-node { display: flex; flex-direction: column; align-items: center; width: 140px; }
+  .t3-process-circle { width: 48px; height: 48px; border-radius: 50%; background: #1E293B; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+  .t3-process-line { width: 48px; height: 2px; background: linear-gradient(90deg, #CBD5E1, #94A3B8); margin-bottom: 24px; flex-shrink: 0; }
+  .t3-process-node h4 { font-size: 13px; font-weight: 700; color: #0F172A; margin-bottom: 4px; }
+  .t3-process-node p { font-size: 11px; color: #94A3B8; }
+  .t3-cta { margin: 24px 48px 48px; padding: 40px; background: linear-gradient(135deg, #EFF6FF, #F0FDF4); border-radius: 24px; text-align: center; }
+  .t3-cta h2 { font-size: 24px; font-weight: 700; color: #0F172A; margin-bottom: 8px; }
+  .t3-cta p { font-size: 14px; color: #64748B; margin-bottom: 20px; }
+  .t3-cta a { display: inline-block; padding: 14px 36px; background: #1E293B; color: #fff; font-size: 13px; font-weight: 600; border-radius: 50px; text-decoration: none; }
+
+  /* ===== DESIGN 4: Magazine Editorial ===== */
+  .t4 { font-family: 'DM Sans', sans-serif; color: #0F172A; }
+  .t4-nav { padding: 20px 48px; display: flex; align-items: center; justify-content: center; gap: 36px; border-bottom: 1px solid #F1F5F9; }
+  .t4-nav a { font-size: 12px; color: #64748B; text-decoration: none; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+  .t4-nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: #0F172A; margin: 0 20px; }
+  .t4-nav a.active { color: #0F172A; border-bottom: 1px solid #0F172A; padding-bottom: 2px; }
+  .t4-hero { padding: 80px 48px; text-align: center; }
+  .t4-hero-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: #94A3B8; margin-bottom: 16px; font-weight: 600; }
+  .t4-hero h1 { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 400; color: #0F172A; line-height: 1.1; margin-bottom: 20px; max-width: 700px; margin-left: auto; margin-right: auto; }
+  .t4-hero p { font-size: 15px; color: #64748B; line-height: 1.7; max-width: 500px; margin: 0 auto 28px; }
+  .t4-hero-btn { display: inline-block; padding: 14px 36px; background: transparent; color: #0F172A; font-size: 12px; font-weight: 600; border: 2px solid #0F172A; text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; }
+  .t4-services { padding: 0 0 48px; }
+  .t4-service-row { display: grid; grid-template-columns: 1fr 1fr; min-height: 320px; }
+  .t4-service-img { background: linear-gradient(135deg, #F1F5F9, #E2E8F0); min-height: 320px; }
+  .t4-service-text { padding: 48px; display: flex; flex-direction: column; justify-content: center; }
+  .t4-service-text h3 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; color: #0F172A; margin-bottom: 12px; }
+  .t4-service-text p { font-size: 14px; color: #64748B; line-height: 1.7; margin-bottom: 20px; }
+  .t4-service-text a { font-size: 12px; color: #0F172A; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; border-bottom: 1px solid #0F172A; display: inline-block; }
+  .t4-quote { background: #FEFCE8; padding: 64px 80px; text-align: center; }
+  .t4-quote-marks { font-family: 'Playfair Display', serif; font-size: 72px; color: #CBD5E1; line-height: 0.5; margin-bottom: 16px; }
+  .t4-quote blockquote { font-family: 'Playfair Display', serif; font-size: 22px; font-style: italic; color: #64748B; line-height: 1.6; max-width: 600px; margin: 0 auto 16px; }
+  .t4-quote cite { font-family: 'DM Sans', sans-serif; font-size: 12px; color: #94A3B8; font-style: normal; text-transform: uppercase; letter-spacing: 0.06em; }
+  .t4-footer { padding: 32px 48px; text-align: center; }
+  .t4-footer p { font-size: 12px; color: #94A3B8; }
+
+  /* ===== DESIGN 5: Dashboard Bento ===== */
+  .t5 { font-family: 'Inter', sans-serif; color: #0F172A; }
+  .t5-nav { padding: 12px 24px; display: flex; align-items: center; justify-content: center; gap: 4px; background: #F8FAFC; }
+  .t5-nav a { font-size: 12px; color: #64748B; text-decoration: none; padding: 8px 18px; border-radius: 50px; font-weight: 500; }
+  .t5-nav a.active { background: #1E293B; color: #fff; }
+  .t5-bento-hero { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; gap: 12px; padding: 16px 24px; }
+  .t5-bento-tile { background: #F8FAFC; border-radius: 16px; padding: 24px; border: 1px solid #F1F5F9; }
+  .t5-bento-main { grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: center; padding: 40px 32px; background: #1E293B; color: #fff; }
+  .t5-bento-main h1 { font-size: 32px; font-weight: 800; line-height: 1.15; margin-bottom: 12px; letter-spacing: -0.02em; color: #fff; }
+  .t5-bento-main p { font-size: 14px; color: #94A3B8; line-height: 1.5; }
+  .t5-bento-counter { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .t5-bento-counter-num { font-size: 40px; font-weight: 800; color: #0F172A; letter-spacing: -0.03em; }
+  .t5-bento-counter-label { font-size: 11px; color: #94A3B8; font-weight: 500; margin-top: 4px; }
+  .t5-bento-rating { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .t5-bento-rating-score { font-size: 36px; font-weight: 800; color: #0F172A; }
+  .t5-bento-rating-stars { font-size: 16px; color: #F59E0B; margin: 4px 0; }
+  .t5-bento-rating-label { font-size: 11px; color: #94A3B8; }
+  .t5-bento-cta { background: #3B82F6; color: #fff; display: flex; align-items: center; justify-content: center; text-align: center; cursor: pointer; }
+  .t5-bento-cta span { font-size: 16px; font-weight: 700; }
+  .t5-bento-hours { display: flex; flex-direction: column; justify-content: center; }
+  .t5-bento-hours h4 { font-size: 12px; font-weight: 700; color: #0F172A; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .t5-bento-hours p { font-size: 13px; color: #64748B; line-height: 1.8; }
+  .t5-services { padding: 16px 24px; }
+  .t5-services-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #94A3B8; font-weight: 700; margin-bottom: 12px; }
+  .t5-services-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; gap: 12px; }
+  .t5-service-tile { background: #F8FAFC; border-radius: 16px; padding: 24px; border: 1px solid #F1F5F9; }
+  .t5-service-tile.featured { background: #1E293B; color: #fff; grid-column: 1; grid-row: 1 / 3; padding: 32px; }
+  .t5-service-tile.featured h3 { color: #fff; font-size: 20px; }
+  .t5-service-tile.featured p { color: #94A3B8; }
+  .t5-service-tile h3 { font-size: 15px; font-weight: 700; color: #0F172A; margin-bottom: 6px; }
+  .t5-service-tile p { font-size: 12px; color: #64748B; line-height: 1.5; }
+  .t5-process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px 24px; }
+  .t5-process-tile { background: #F8FAFC; border-radius: 16px; padding: 20px; text-align: center; border: 1px solid #F1F5F9; }
+  .t5-process-tile-num { font-size: 28px; font-weight: 800; color: #E2E8F0; margin-bottom: 8px; }
+  .t5-process-tile h4 { font-size: 13px; font-weight: 700; color: #0F172A; }
+  .t5-footer { padding: 16px 24px 24px; text-align: center; }
+  .t5-footer p { font-size: 11px; color: #94A3B8; }
+
+  /* ===== DESIGN 6: Dark Premium ===== */
+  .t6 { font-family: 'Inter', sans-serif; color: #fff; background: #0F0F0F; }
+  .t6-nav { padding: 20px 48px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .t6-nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; color: #fff; }
+  .t6-nav-links { display: flex; gap: 28px; }
+  .t6-nav-links a { font-size: 12px; color: #64748B; text-decoration: none; font-weight: 500; }
+  .t6-hero { padding: 64px 80px; text-align: center; }
+  .t6-hero h1 { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 400; color: #fff; margin-bottom: 40px; letter-spacing: -0.01em; }
+  .t6-hero-photo { width: 100%; max-width: 640px; height: 320px; margin: 0 auto; background: linear-gradient(135deg, #1C1C1E 0%, #2A2A2E 100%); border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; }
+  .t6-services-scroll { padding: 48px 48px; overflow-x: auto; }
+  .t6-services-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: #64748B; margin-bottom: 20px; font-weight: 600; }
+  .t6-services-row { display: flex; gap: 16px; }
+  .t6-service-card { min-width: 220px; height: 160px; background: #1C1C1E; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; flex-shrink: 0; }
+  .t6-service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, transparent 40%, rgba(15,15,15,0.8) 100%); }
+  .t6-service-card h3 { font-size: 16px; font-weight: 600; color: #fff; position: relative; z-index: 1; }
+  .t6-service-card p { font-size: 12px; color: #94A3B8; position: relative; z-index: 1; margin-top: 4px; }
+  .t6-testimonial { padding: 64px 80px; text-align: center; }
+  .t6-testimonial-marks { font-family: 'Playfair Display', serif; font-size: 64px; color: #D4A574; line-height: 0.5; margin-bottom: 20px; }
+  .t6-testimonial blockquote { font-size: 20px; color: #CBD5E1; line-height: 1.7; font-style: italic; max-width: 560px; margin: 0 auto 20px; }
+  .t6-testimonial cite { font-size: 12px; color: #64748B; font-style: normal; }
+  .t6-testimonial-progress { width: 200px; height: 2px; background: #1C1C1E; margin: 20px auto 0; border-radius: 2px; overflow: hidden; }
+  .t6-testimonial-progress-bar { width: 33%; height: 100%; background: #D4A574; }
+  .t6-cta-banner { margin: 0 48px 48px; padding: 32px 40px; border: 1px solid rgba(59,130,246,0.3); display: flex; align-items: center; justify-content: space-between; border-radius: 8px; }
+  .t6-cta-banner p { font-size: 16px; font-weight: 600; color: #fff; }
+  .t6-cta-banner a { display: inline-block; padding: 14px 32px; background: #3B82F6; color: #fff; font-size: 13px; font-weight: 600; border-radius: 4px; text-decoration: none; box-shadow: 0 0 24px rgba(59,130,246,0.3); }
+  .t6-footer { padding: 24px 48px; border-top: 1px solid rgba(255,255,255,0.05); text-align: center; }
+  .t6-footer p { font-size: 11px; color: #64748B; }
+
+  /* ===== DESIGN 7: Process Timeline ===== */
+  .t7 { font-family: 'DM Sans', sans-serif; color: #0F172A; }
+  .t7-nav { padding: 16px 40px; display: flex; align-items: center; justify-content: space-between; }
+  .t7-nav-logo { font-size: 16px; font-weight: 700; color: #0F172A; }
+  .t7-nav-right { display: flex; align-items: center; gap: 20px; }
+  .t7-nav-phone { font-size: 13px; color: #64748B; font-weight: 500; }
+  .t7-nav-hamburger { width: 24px; height: 18px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+  .t7-nav-hamburger span { display: block; height: 2px; background: #0F172A; border-radius: 2px; }
+  .t7-progress-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; }
+  .t7-progress-step { padding: 14px 20px; text-align: center; font-size: 12px; font-weight: 600; color: #94A3B8; border-right: 1px solid #E2E8F0; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+  .t7-progress-step:last-child { border-right: none; }
+  .t7-progress-step.active { color: #0F172A; background: #fff; box-shadow: inset 0 -2px 0 #1E293B; }
+  .t7-progress-step .material-symbols-outlined { font-size: 18px; }
+  .t7-hero { background: linear-gradient(135deg, #1E293B, #0F172A); padding: 64px 48px; text-align: center; }
+  .t7-hero h1 { font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .t7-hero p { font-size: 14px; color: #94A3B8; max-width: 500px; margin: 0 auto; line-height: 1.6; }
+  .t7-timeline { padding: 48px 48px; position: relative; }
+  .t7-timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #E2E8F0; transform: translateX(-50%); }
+  .t7-timeline-item { display: grid; grid-template-columns: 1fr 48px 1fr; gap: 0; margin-bottom: 48px; position: relative; }
+  .t7-timeline-item:last-child { margin-bottom: 0; }
+  .t7-timeline-content { padding: 24px; }
+  .t7-timeline-content h3 { font-size: 18px; font-weight: 700; color: #0F172A; margin-bottom: 8px; }
+  .t7-timeline-content p { font-size: 13px; color: #64748B; line-height: 1.6; }
+  .t7-timeline-node { display: flex; justify-content: center; align-items: flex-start; padding-top: 24px; }
+  .t7-timeline-circle { width: 40px; height: 40px; border-radius: 50%; background: #1E293B; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; position: relative; z-index: 1; }
+  .t7-timeline-item:nth-child(odd) .t7-timeline-content:first-child { text-align: right; }
+  .t7-timeline-item:nth-child(odd) .t7-timeline-content:last-child { visibility: hidden; }
+  .t7-timeline-item:nth-child(even) .t7-timeline-content:first-child { visibility: hidden; }
+  .t7-timeline-item:nth-child(even) .t7-timeline-content:last-child { text-align: left; }
+  .t7-timeline-testimonial { background: #F8FAFC; border-radius: 12px; padding: 24px; text-align: center !important; visibility: visible !important; }
+  .t7-timeline-testimonial blockquote { font-size: 14px; font-style: italic; color: #64748B; line-height: 1.6; margin-bottom: 8px; }
+  .t7-timeline-testimonial cite { font-size: 11px; color: #94A3B8; font-style: normal; }
+  .t7-cta-section { padding: 48px; text-align: center; background: #F8FAFC; }
+  .t7-cta-section h2 { font-size: 24px; font-weight: 700; color: #0F172A; margin-bottom: 8px; }
+  .t7-cta-section p { font-size: 14px; color: #64748B; margin-bottom: 20px; }
+  .t7-cta-section a { display: inline-block; padding: 14px 36px; background: #1E293B; color: #fff; font-size: 13px; font-weight: 600; border-radius: 8px; text-decoration: none; }
+
+  /* ===== DESIGN 8: Social Proof Wall ===== */
+  .t8 { font-family: 'Inter', sans-serif; color: #0F172A; }
+  .t8-nav { padding: 14px 40px; display: flex; align-items: center; justify-content: space-between; background: #fff; border-bottom: 1px solid #F1F5F9; position: sticky; top: 0; z-index: 10; }
+  .t8-nav-left { display: flex; align-items: center; gap: 12px; }
+  .t8-nav-logo { font-size: 16px; font-weight: 700; color: #0F172A; }
+  .t8-nav-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; background: #FEF3C7; border-radius: 50px; font-size: 11px; font-weight: 700; color: #92400E; }
+  .t8-nav-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #F59E0B; animation: t8pulse 2s infinite; }
+  @keyframes t8pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .t8-nav-links { display: flex; gap: 24px; }
+  .t8-nav-links a { font-size: 13px; color: #64748B; text-decoration: none; font-weight: 500; }
+  .t8-hero { padding: 64px 48px; text-align: center; position: relative; overflow: hidden; }
+  .t8-hero-mosaic { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(4, 1fr); gap: 4px; opacity: 0.04; }
+  .t8-hero-mosaic div { background: #1E293B; border-radius: 4px; }
+  .t8-hero-content { position: relative; z-index: 1; }
+  .t8-hero-score { font-size: 96px; font-weight: 900; color: #0F172A; letter-spacing: -0.04em; line-height: 1; }
+  .t8-hero-stars { font-size: 24px; color: #F59E0B; margin: 8px 0; }
+  .t8-hero-subtitle { font-size: 18px; font-weight: 600; color: #0F172A; margin-bottom: 4px; }
+  .t8-hero-desc { font-size: 14px; color: #64748B; margin-bottom: 24px; }
+  .t8-hero-btn { display: inline-block; padding: 14px 32px; background: #1E293B; color: #fff; font-size: 13px; font-weight: 600; border-radius: 8px; text-decoration: none; }
+  .t8-services { padding: 0 48px 48px; }
+  .t8-tabs { display: flex; gap: 4px; margin-bottom: 24px; }
+  .t8-tab { padding: 10px 20px; font-size: 13px; font-weight: 600; color: #64748B; background: #F8FAFC; border-radius: 8px; cursor: pointer; border: 1px solid #F1F5F9; }
+  .t8-tab.active { background: #1E293B; color: #fff; border-color: #1E293B; }
+  .t8-service-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .t8-service-info { padding: 24px; background: #F8FAFC; border-radius: 12px; }
+  .t8-service-info h3 { font-size: 20px; font-weight: 700; color: #0F172A; margin-bottom: 8px; }
+  .t8-service-info p { font-size: 13px; color: #64748B; line-height: 1.6; }
+  .t8-service-reviews { display: flex; flex-direction: column; gap: 12px; }
+  .t8-mini-review { padding: 16px; background: #F8FAFC; border-radius: 12px; border: 1px solid #F1F5F9; }
+  .t8-mini-review-stars { font-size: 12px; color: #F59E0B; margin-bottom: 4px; }
+  .t8-mini-review p { font-size: 12px; color: #64748B; font-style: italic; line-height: 1.5; }
+  .t8-mini-review cite { font-size: 11px; color: #94A3B8; font-style: normal; display: block; margin-top: 4px; }
+  .t8-review-wall { padding: 0 48px 48px; }
+  .t8-review-wall-title { font-size: 20px; font-weight: 700; color: #0F172A; margin-bottom: 16px; }
+  .t8-masonry { column-count: 3; column-gap: 12px; }
+  .t8-review-card { break-inside: avoid; background: #F8FAFC; border-radius: 12px; padding: 20px; margin-bottom: 12px; border: 1px solid #F1F5F9; }
+  .t8-review-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .t8-review-avatar { width: 32px; height: 32px; border-radius: 50%; background: #E2E8F0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #64748B; }
+  .t8-review-card-header strong { font-size: 13px; color: #0F172A; }
+  .t8-review-card-header span { font-size: 12px; color: #F59E0B; }
+  .t8-review-card p { font-size: 13px; color: #64748B; line-height: 1.5; }
+  .t8-stats-bar { margin: 0 48px 48px; padding: 20px 32px; background: #FEF3C7; border-radius: 12px; text-align: center; }
+  .t8-stats-bar p { font-size: 15px; font-weight: 700; color: #92400E; }
+  .t8-cta-final { padding: 48px; text-align: center; background: #F8FAFC; }
+  .t8-cta-final h2 { font-size: 24px; font-weight: 700; color: #0F172A; margin-bottom: 8px; }
+  .t8-cta-final p { font-size: 14px; color: #64748B; margin-bottom: 20px; }
+  .t8-cta-final a { display: inline-block; padding: 14px 36px; background: #1E293B; color: #fff; font-size: 13px; font-weight: 600; border-radius: 8px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div style="text-align: center; margin-bottom: 64px;">
+  <h1 style="font-size: 32px; font-weight: 800; color: #fff; letter-spacing: -0.03em;">Halı Yıkama V3 — 8 Tasarım Konsepti</h1>
+  <p style="color: #64748B; margin-top: 8px; font-size: 14px;">Her konsept farklı bir layout yaklaşımı sunar — renk paleti ayrıca seçilecek</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- DESIGN 1: Minimal Clean -->
+<!-- ============================================================ -->
+<div class="demo-wrap">
+  <div class="section-title">Tasarım 1 — Minimal Clean</div>
+  <div class="section-desc">Swiss tasarım felsefesi: beyaz alan, tipografik hiyerarşi, minimum dekorasyon. İçerik konuşur.</div>
+  <div class="demo t1">
+    <!-- Nav -->
+    <div class="t1-nav">
+      <div class="t1-nav-logo">ÖzBulut</div>
+      <div class="t1-nav-links">
+        <a href="#">Hizmetler</a>
+        <a href="#">Süreç</a>
+        <a href="#">Hakkımızda</a>
+        <a href="#">İletişim</a>
+      </div>
+    </div>
+    <!-- Hero -->
+    <div class="t1-hero">
+      <div class="t1-hero-text">
+        <h1>Profesyonel <strong>halı yıkama</strong> hizmeti</h1>
+        <p>12 yıllık deneyimimizle halılarınıza fabrika temizliğinde bakım sağlıyoruz. Ücretsiz alım ve teslimat ile işinizi kolaylaştırıyoruz.</p>
+        <div><a href="#" class="t1-btn">Ücretsiz Keşif Al</a></div>
+      </div>
+      <div class="t1-hero-img"></div>
+    </div>
+    <!-- Services -->
+    <div class="t1-services">
+      <div class="t1-service">
+        <div class="t1-service-num">01</div>
+        <h3>Halı Yıkama</h3>
+        <p>Her türlü halı için özel yıkama teknikleri. Leke, kir ve alerjenlerden arındırma.</p>
+      </div>
+      <div class="t1-service">
+        <div class="t1-service-num">02</div>
+        <h3>Koltuk Yıkama</h3>
+        <p>Kumaş ve deri koltuk temizliği. Derinlemesine hijyen, kuruma garantili.</p>
+      </div>
+      <div class="t1-service">
+        <div class="t1-service-num">03</div>
+        <h3>Perde Yıkama</h3>
+        <p>Tül ve stor perde yıkama, ütüleme dahil. Söküm ve montaj hizmeti.</p>
+      </div>
+    </div>
+    <!-- Stats -->
+    <div class="t1-stats">
+      <div class="t1-stat">
+        <div class="t1-stat-num">15K+</div>
+        <div class="t1-stat-label">Temizlenen Halı</div>
+      </div>
+      <div class="t1-stat">
+        <div class="t1-stat-num">4.9</div>
+        <div class="t1-stat-label">Google Puan</div>
+      </div>
+      <div class="t1-stat">
+        <div class="t1-stat-num">12</div>
+        <div class="t1-stat-label">Yıllık Deneyim</div>
+      </div>
+    </div>
+    <!-- Process -->
+    <div class="t1-process">
+      <div class="t1-process-title">Nasıl Çalışırız</div>
+      <div class="t1-process-row">
+        <div class="t1-process-num">01</div>
+        <div class="t1-process-name">Ücretsiz Keşif</div>
+        <div class="t1-process-desc">Halılarınızı yerinde inceliyor, fiyat ve süre bilgisi veriyoruz.</div>
+      </div>
+      <div class="t1-process-row">
+        <div class="t1-process-num">02</div>
+        <div class="t1-process-name">Halı Toplama</div>
+        <div class="t1-process-desc">Ekibimiz halılarınızı adresinizden alır, dikkatli şekilde taşır.</div>
+      </div>
+      <div class="t1-process-row">
+        <div class="t1-process-num">03</div>
+        <div class="t1-process-name">Fabrikada Yıkama</div>
+        <div class="t1-process-desc">Son teknoloji makinelerle derinlemesine temizlik yapılır.</div>
+      </div>
+      <div class="t1-process-row">
+        <div class="t1-process-num">04</div>
+        <div class="t1-process-name">Ücretsiz Teslimat</div>
+        <div class="t1-process-desc">Tertemiz halılarınız kapınıza kadar teslim edilir.</div>
+      </div>
+    </div>
+    <!-- Testimonial -->
+    <div class="t1-testimonial">
+      <blockquote>"Halılarımız hiç bu kadar temiz olmamıştı. Kesinlikle tavsiye ediyorum."</blockquote>
+      <div class="t1-testimonial-dots">
+        <span class="active"></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+    <!-- Footer -->
+    <div class="t1-footer">
+      <div class="t1-footer-col">
+        <strong>ÖzBulut Halı Yıkama</strong>
+        <p>12 yıldır profesyonel halı yıkama hizmeti sunuyoruz.</p>
+      </div>
+      <div class="t1-footer-col" style="text-align: right;">
+        <strong>İletişim</strong>
+        <p>0312 000 00 00 &bull; info@ozbulut.com</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DESIGN 2: Bold Geometric -->
+<!-- ============================================================ -->
+<div class="demo-wrap">
+  <div class="section-title">Tasarım 2 — Bold Geometric</div>
+  <div class="section-desc">Endüstriyel, mimari estetiği: cesur tipografi, geometrik formlar, koyu tonlar. Güçlü ve kararlı bir marka imajı.</div>
+  <div class="demo t2">
+    <!-- Topbar -->
+    <div class="t2-topbar">
+      <span>Pzt–Cmt: 08:00–19:00</span>
+      <span>0312 000 00 00</span>
+    </div>
+    <!-- Nav -->
+    <div class="t2-nav">
+      <div class="t2-nav-logo">ÖzBulut</div>
+      <div class="t2-nav-links">
+        <a href="#" class="active">Ana Sayfa</a>
+        <a href="#">Hizmetler</a>
+        <a href="#">Süreç</a>
+        <a href="#">İletişim</a>
+      </div>
+    </div>
+    <!-- Hero -->
+    <div class="t2-hero">
+      <div class="t2-hero-watermark">15K</div>
+      <div class="t2-hero-content">
+        <div class="t2-hero-text">
+          <h1>Profesyonel<br>Halı Yıkama<br>Hizmeti</h1>
+          <p>12 yıllık tecrübemizle binlerce halıya yeni hayat verdik. Fabrika kalitesinde yıkama, ücretsiz alım ve teslimat.</p>
+          <a href="#" class="t2-hero-btn">Hemen Teklif Al</a>
+        </div>
+        <div class="t2-hero-stats">
+          <div class="t2-hero-stat">
+            <div class="t2-hero-stat-num">15K+</div>
+            <div class="t2-hero-stat-label">Temizlenen Halı</div>
+          </div>
+          <div class="t2-hero-stat">
+            <div class="t2-hero-stat-num">4.9</div>
+            <div class="t2-hero-stat-label">Google Puan</div>
+          </div>
+          <div class="t2-hero-stat">
+            <div class="t2-hero-stat-num">12 Yıl</div>
+            <div class="t2-hero-stat-label">Deneyim</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Services -->
+    <div class="t2-services">
+      <div class="t2-services-title">Hizmetlerimiz</div>
+      <div class="t2-services-grid">
+        <div class="t2-service-card">
+          <div class="t2-service-icon"><span class="material-symbols-outlined">dry_cleaning</span></div>
+          <h3>Halı Yıkama</h3>
+          <p>Her türlü halı için fabrika kalitesinde derinlemesine temizlik hizmeti.</p>
+        </div>
+        <div class="t2-service-card">
+          <div class="t2-service-icon"><span class="material-symbols-outlined">weekend</span></div>
+          <h3>Koltuk Yıkama</h3>
+          <p>Kumaş ve deri koltuk yıkama. Leke çıkarma ve hijyen garantisi.</p>
+        </div>
+        <div class="t2-service-card">
+          <div class="t2-service-icon"><span class="material-symbols-outlined">curtains</span></div>
+          <h3>Perde Yıkama</h3>
+          <p>Tül ve stor perde yıkama, ütüleme dahil. Söküm ve montaj.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Process -->
+    <div class="t2-process">
+      <div class="t2-process-step">
+        <div class="t2-process-num">01</div>
+        <h4>Ücretsiz Keşif</h4>
+        <p>Yerinde inceleme ve fiyat bilgisi</p>
+      </div>
+      <div class="t2-process-step">
+        <div class="t2-process-num">02</div>
+        <h4>Halı Toplama</h4>
+        <p>Adresinizden ücretsiz alım</p>
+      </div>
+      <div class="t2-process-step">
+        <div class="t2-process-num">03</div>
+        <h4>Fabrikada Yıkama</h4>
+        <p>Son teknoloji makinelerle temizlik</p>
+      </div>
+      <div class="t2-process-step">
+        <div class="t2-process-num">04</div>
+        <h4>Ücretsiz Teslimat</h4>
+        <p>Kapınıza kadar teslim</p>
+      </div>
+    </div>
+    <!-- CTA Bar -->
+    <div class="t2-cta-bar">
+      <p>Halılarınız profesyonel bakımı hak ediyor.</p>
+      <a href="#">Hemen Arayın</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DESIGN 3: Organic Soft -->
+<!-- ============================================================ -->
+<div class="demo-wrap">
+  <div class="section-title">Tasarım 3 — Organic Soft</div>
+  <div class="section-desc">Samimi, yumuşak, yaklaşılabilir: yuvarlak köşeler, pastel gradyanlar, organik formlar. Güven veren, sıcak hissettiren tasarım.</div>
+  <div class="demo t3">
+    <!-- Nav -->
+    <div class="t3-nav">
+      <div class="t3-nav-logo">ÖzBulut</div>
+      <div class="t3-nav-links">
+        <a href="#">Hizmetler</a>
+        <a href="#">Süreç</a>
+        <a href="#">Hakkımızda</a>
+      </div>
+      <a href="#" class="t3-nav-cta">İletişim</a>
+    </div>
+    <!-- Hero -->
+    <div class="t3-hero">
+      <div class="t3-hero-badge">Ankara'nın Güvenilir Halı Yıkama Servisi</div>
+      <h1>Halılarınıza<br>Yeni Bir Hayat Verin</h1>
+      <p>Profesyonel ekibimiz ve modern tesisimizle halılarınızı ilk günkü gibi tertemiz yapıyoruz.</p>
+      <div class="t3-hero-buttons">
+        <a href="#" class="t3-hero-btn-primary">Ücretsiz Keşif</a>
+        <a href="#" class="t3-hero-btn-secondary">Fiyat Öğren</a>
+      </div>
+      <svg class="t3-hero-wave" viewBox="0 0 1200 48" fill="none" preserveAspectRatio="none">
+        <path d="M0 48V16C200 0 400 32 600 16C800 0 1000 32 1200 16V48H0Z" fill="#fff"/>
+      </svg>
+    </div>
+    <!-- Services -->
+    <div class="t3-services">
+      <div class="t3-services-title">Hizmetlerimiz</div>
+      <div class="t3-services-grid">
+        <div class="t3-service-card">
+          <div class="t3-service-icon"><span class="material-symbols-outlined">dry_cleaning</span></div>
+          <h3>Halı Yıkama</h3>
+          <p>Tüm halı türleri için özel formüller ve derinlemesine temizlik.</p>
+        </div>
+        <div class="t3-service-card">
+          <div class="t3-service-icon"><span class="material-symbols-outlined">weekend</span></div>
+          <h3>Koltuk Yıkama</h3>
+          <p>Kumaş ve deri koltuklarınız için hassas temizlik çözümleri.</p>
+        </div>
+        <div class="t3-service-card">
+          <div class="t3-service-icon"><span class="material-symbols-outlined">curtains</span></div>
+          <h3>Perde Yıkama</h3>
+          <p>Tül ve stor perdeleriniz ütülenmiş ve monte edilmiş olarak teslim.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Process -->
+    <div class="t3-process">
+      <div class="t3-process-title">4 Adımda Temizlik</div>
+      <div class="t3-process-path">
+        <div class="t3-process-node">
+          <div class="t3-process-circle">1</div>
+          <h4>Ücretsiz Keşif</h4>
+          <p>Yerinde inceleme</p>
+        </div>
+        <div class="t3-process-line"></div>
+        <div class="t3-process-node">
+          <div class="t3-process-circle">2</div>
+          <h4>Halı Toplama</h4>
+          <p>Adresinizden alım</p>
+        </div>
+        <div class="t3-process-line"></div>
+        <div class="t3-process-node">
+          <div class="t3-process-circle">3</div>
+          <h4>Fabrikada Yıkama</h4>
+          <p>Derin temizlik</p>
+        </div>
+        <div class="t3-process-line"></div>
+        <div class="t3-process-node">
+          <div class="t3-process-circle">4</div>
+          <h4>Teslimat</h4>
+          <p>Kapınıza teslim</p>
+        </div>
+      </div>
+    </div>
+    <!-- CTA -->
+    <div class="t3-cta">
+      <h2>Hemen Başlayalım</h2>
+      <p>Ücretsiz keşif için bizi arayın, halılarınıza yeni bir hayat verelim.</p>
+      <a href="#">Bizi Arayın</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DESIGN 4: Magazine Editorial -->
+<!-- ============================================================ -->
+<div class="demo-wrap">
+  <div class="section-title">Tasarım 4 — Magazine Editorial</div>
+  <div class="section-desc">Lüks magazin hissi: serif/sans karışımı, geniş görseller, editöryel yerleşim. Premium konumlandırma.</div>
+  <div class="demo t4">
+    <!-- Nav -->
+    <div class="t4-nav">
+      <a href="#">Hizmetler</a>
+      <a href="#" class="active">Süreç</a>
+      <a href="#">Hakkımızda</a>
+      <div class="t4-nav-logo">ÖzBulut</div>
+      <a href="#">Blog</a>
+      <a href="#">Galeri</a>
+      <a href="#">İletişim</a>
+    </div>
+    <!-- Hero -->
+    <div class="t4-hero">
+      <div class="t4-hero-tag">Profesyonel Halı Bakımı</div>
+      <h1>Halılarınız İçin<br>Kusursuz Temizlik</h1>
+      <p>On iki yıldır Ankara'nın en seçkin ailelerine hizmet veriyoruz. Her halı bizim için bir sanat eseridir.</p>
+      <a href="#" class="t4-hero-btn">Keşif Randevusu Al</a>
+    </div>
+    <!-- Services - Alternating rows -->
+    <div class="t4-services">
+      <div class="t4-service-row">
+        <div class="t4-service-img"></div>
+        <div class="t4-service-text">
+          <h3>Halı Yıkama</h3>
+          <p>El dokuması, makine halısı, antika — her türlü halıya özel formüllerle yaklaşıyoruz. Liflerine zarar vermeden, derinlemesine temizlik sağlıyoruz.</p>
+          <a href="#">Detaylı Bilgi</a>
+        </div>
+      </div>
+      <div class="t4-service-row">
+        <div class="t4-service-text">
+          <h3>Koltuk Yıkama</h3>
+          <p>Kumaş ve deri koltuklar için özelleştirilmiş temizlik teknikleri. Leke çıkarma, koku giderme ve hijyen garantisi ile koltularınız ilk günkü gibi.</p>
+          <a href="#">Detaylı Bilgi</a>
+        </div>
+        <div class="t4-service-img"></div>
+      </div>
+      <div class="t4-service-row">
+        <div class="t4-service-img"></div>
+        <div class="t4-service-text">
+          <h3>Yorgan & Perde Yıkama</h3>
+          <p>Mevsim geçişlerinde yorganlarınızı hijyenik olarak temizliyoruz. Perdelerinizi söküyor, yıkıyor, ütülüyor ve yerine monte ediyoruz.</p>
+          <a href="#">Detaylı Bilgi</a>
+        </div>
+      </div>
+    </div>
+    <!-- Quote -->
+    <div class="t4-quote">
+      <div class="t4-quote-marks">"</div>
+      <blockquote>Halılarımız hiç bu kadar temiz olmamıştı. Kesinlikle tavsiye ediyorum.</blockquote>
+      <cite>— Ayşe H., Çankaya</cite>
+    </div>
+    <!-- Footer -->
+    <div class="t4-footer">
+      <p>ÖzBulut Halı Yıkama &bull; Ankara &bull; 0312 000 00 00</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DESIGN 5: Dashboard Bento -->
+<!-- ============================================================ -->
+<div class="demo-wrap">
+  <div class="section-title">Tasarım 5 — Dashboard Bento</div>
+  <div class="section-desc">Modern SaaS/uygulama hissi: modüler bento grid, bilgi kutucukları, geleneksel hero yok. Türkiye'de benzersiz bir yaklaşım.</div>
+  <div class="demo t5">
+    <!-- Nav -->
+    <div class="t5-nav">
+      <a href="#" class="active">Genel</a>
+      <a href="#">Hizmetler</a>
+      <a href="#">Süreç</a>
+      <a href="#">İletişim</a>
+    </div>
+    <!-- Bento Hero -->
+    <div class="t5-bento-hero">
+      <div class="t5-bento-tile t5-bento-main">
+        <h1>ÖzBulut<br>Halı Yıkama</h1>
+        <p>Profesyonel halı yıkama hizmeti. Ücretsiz alım ve teslimat ile Ankara genelinde hizmetinizdeyiz.</p>
+      </div>
+      <div class="t5-bento-tile t5-bento-counter">
+        <div class="t5-bento-counter-num">15K+</div>
+        <div class="t5-bento-counter-label">Temizlenen Halı</div>
+      </div>
+      <div class="t5-bento-tile t5-bento-rating">
+        <div class="t5-bento-rating-score">4.9</div>
+        <div class="t5-bento-rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="t5-bento-rating-label">Google Puanı</div>
+      </div>
+      <div class="t5-bento-tile t5-bento-cta" style="border-radius: 16px;">
+        <span>Hemen Ara</span>
+      </div>
+      <div class="t5-bento-tile t5-bento-hours">
+        <h4>Çalışma Saatleri</h4>
+        <p>Pzt–Cmt: 08:00–19:00<br>Pazar: Kapalı</p>
+      </div>
+    </div>
+    <!-- Services Bento -->
+    <div class="t5-services">
+      <div class="t5-services-title">Hizmetlerimiz</div>
+      <div class="t5-services-grid">
+        <div class="t5-service-tile featured">
+          <h3>Halı Yıkama</h3>
+          <p style="margin-top: 8px;">Ana hizmetimiz. Her türlü halı için fabrika kalitesinde derinlemesine temizlik. Özel deterjanlar ve son teknoloji makinelerle halılarınıza yeni hayat veriyoruz.</p>
+        </div>
+        <div class="t5-service-tile">
+          <h3>Koltuk Yıkama</h3>
+          <p>Kumaş ve deri koltuk temizliği.</p>
+        </div>
+        <div class="t5-service-tile">
+          <h3>Perde Yıkama</h3>
+          <p>Söküm, yıkama, ütü ve montaj.</p>
+        </div>
+        <div class="t5-service-tile">
+          <h3>Yorgan Yıkama</h3>
+          <p>Hijyenik yorgan temizliği.</p>
+        </div>
+        <div class="t5-service-tile">
+          <h3>Battaniye Yıkama</h3>
+          <p>Her türlü battaniye temizliği.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Process -->
+    <div class="t5-process">
+      <div class="t5-process-tile">
+        <div class="t5-process-tile-num">01</div>
+        <h4>Ücretsiz Keşif</h4>
+      </div>
+      <div class="t5-process-tile">
+        <div class="t5-process-tile-num">02</div>
+        <h4>Halı Toplama</h4>
+      </div>
+      <div class="t5-process-tile">
+        <div class="t5-process-tile-num">03</div>
+        <h4>Fabrikada Yıkama</h4>
+      </div>
+      <div class="t5-process-tile">
+        <div class="t5-process-tile-num">04</div>
+        <h4>Ücretsiz Teslimat</h4>
+      </div>
+    </div>
+    <!-- Footer -->
+    <div class="t5-footer">
+      <p>ÖzBulut Halı Yıkama &bull; Ankara &bull; 0312 000 00 00</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DESIGN 6: Dark Premium -->
+<!-- ============================================================ -->
+<div class="demo-wrap">
+  <div class="section-title">Tasarım 6 — Dark Premium</div>
+  <div class="section-desc">Galeri estetiği: koyu tema, premium konumlandırma, minimal dekorasyon. Sadece koyu tema kullanan tek konsept.</div>
+  <div class="demo t6">
+    <!-- Nav -->
+    <div class="t6-nav">
+      <div class="t6-nav-logo">ÖzBulut</div>
+      <div class="t6-nav-links">
+        <a href="#">Hizmetler</a>
+        <a href="#">Galeri</a>
+        <a href="#">Hakkımızda</a>
+        <a href="#">İletişim</a>
+      </div>
+    </div>
+    <!-- Hero -->
+    <div class="t6-hero">
+      <h1>Halılarınız İçin<br>Premium Bakım</h1>
+      <div class="t6-hero-photo"></div>
+    </div>
+    <!-- Services Scroll -->
+    <div class="t6-services-scroll">
+      <div class="t6-services-title">Hizmetlerimiz</div>
+      <div class="t6-services-row">
+        <div class="t6-service-card">
+          <h3>Halı Yıkama</h3>
+          <p>Fabrika kalitesinde temizlik</p>
+        </div>
+        <div class="t6-service-card">
+          <h3>Koltuk Yıkama</h3>
+          <p>Derinlemesine hijyen</p>
+        </div>
+        <div class="t6-service-card">
+          <h3>Perde Yıkama</h3>
+          <p>Söküm, yıkama, montaj</p>
+        </div>
+        <div class="t6-service-card">
+          <h3>Yorgan Yıkama</h3>
+          <p>Mevsimlik bakım</p>
+        </div>
+      </div>
+    </div>
+    <!-- Testimonial -->
+    <div class="t6-testimonial">
+      <div class="t6-testimonial-marks">"</div>
+      <blockquote>Halılarımız hiç bu kadar temiz olmamıştı. Kesinlikle tavsiye ediyorum.</blockquote>
+      <cite>— Ayşe H., Çankaya</cite>
+      <div class="t6-testimonial-progress">
+        <div class="t6-testimonial-progress-bar"></div>
+      </div>
+    </div>
+    <!-- CTA Banner -->
+    <div class="t6-cta-banner">
+      <p>Halılarınız profesyonel bakımı hak ediyor.</p>
+      <a href="#">Randevu Al</a>
+    </div>
+    <!-- Footer -->
+    <div class="t6-footer">
+      <p>ÖzBulut Halı Yıkama &bull; Ankara</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DESIGN 7: Process Timeline -->
+<!-- ============================================================ -->
+<div class="demo-wrap">
+  <div class="section-title">Tasarım 7 — Process Timeline</div>
+  <div class="section-desc">Tüm sayfa temizlik sürecinin hikayesini anlatıyor: dikey zaman çizelgesi yapısı. Hizmetler ve süreç tek bir akışta birleşiyor.</div>
+  <div class="demo t7">
+    <!-- Nav -->
+    <div class="t7-nav">
+      <div class="t7-nav-logo">ÖzBulut</div>
+      <div class="t7-nav-right">
+        <div class="t7-nav-phone">0312 000 00 00</div>
+        <div class="t7-nav-hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+    <!-- Progress Bar -->
+    <div class="t7-progress-bar">
+      <div class="t7-progress-step active">
+        <span class="material-symbols-outlined">search</span>
+        Keşif
+      </div>
+      <div class="t7-progress-step">
+        <span class="material-symbols-outlined">local_shipping</span>
+        Toplama
+      </div>
+      <div class="t7-progress-step">
+        <span class="material-symbols-outlined">dry_cleaning</span>
+        Yıkama
+      </div>
+      <div class="t7-progress-step">
+        <span class="material-symbols-outlined">home</span>
+        Teslimat
+      </div>
+    </div>
+    <!-- Hero -->
+    <div class="t7-hero">
+      <h1>Temizlik Yolculuğunuz<br>Burada Başlıyor</h1>
+      <p>4 adımda halılarınıza fabrika temizliğinde bakım. Aşağı kaydırarak sürecimizi keşfedin.</p>
+    </div>
+    <!-- Timeline -->
+    <div class="t7-timeline">
+      <div class="t7-timeline-line"></div>
+
+      <!-- Step 1 -->
+      <div class="t7-timeline-item">
+        <div class="t7-timeline-content" style="text-align: right;">
+          <h3>Ücretsiz Keşif</h3>
+          <p>Ekibimiz adresinize gelerek halılarınızı yerinde inceler. Halının türü, boyutu ve leke durumuna göre size özel fiyat ve süre bilgisi verilir.</p>
+        </div>
+        <div class="t7-timeline-node">
+          <div class="t7-timeline-circle">1</div>
+        </div>
+        <div class="t7-timeline-content"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="t7-timeline-item">
+        <div class="t7-timeline-content"></div>
+        <div class="t7-timeline-node">
+          <div class="t7-timeline-circle">2</div>
+        </div>
+        <div class="t7-timeline-content">
+          <h3>Halı Toplama</h3>
+          <p>Onayınızın ardından halılarınız özenle sarılarak aracımızla fabrikamıza taşınır. Hiçbir halıya zarar gelmez.</p>
+        </div>
+      </div>
+
+      <!-- Testimonial node -->
+      <div class="t7-timeline-item">
+        <div class="t7-timeline-content t7-timeline-testimonial" style="text-align: center; visibility: visible;">
+          <blockquote>"Halılarımız hiç bu kadar temiz olmamıştı. Kesinlikle tavsiye ediyorum."</blockquote>
+          <cite>— Ayşe H.</cite>
+        </div>
+        <div class="t7-timeline-node">
+          <div class="t7-timeline-circle" style="background: #3B82F6;">&#9733;</div>
+        </div>
+        <div class="t7-timeline-content"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="t7-timeline-item">
+        <div class="t7-timeline-content" style="text-align: right;">
+          <h3>Fabrikada Yıkama</h3>
+          <p>Son teknoloji makineler ve özel deterjanlarla halılarınız derinlemesine temizlenir. Her halıya uygun program seçilir.</p>
+        </div>
+        <div class="t7-timeline-node">
+          <div class="t7-timeline-circle">3</div>
+        </div>
+        <div class="t7-timeline-content"></div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="t7-timeline-item">
+        <div class="t7-timeline-content"></div>
+        <div class="t7-timeline-node">
+          <div class="t7-timeline-circle">4</div>
+        </div>
+        <div class="t7-timeline-content">
+          <h3>Ücretsiz Teslimat</h3>
+          <p>Tertemiz halılarınız vakum paketlenerek adresinize teslim edilir. Serilmesine yardımcı oluruz.</p>
+        </div>
+      </div>
+    </div>
+    <!-- CTA -->
+    <div class="t7-cta-section">
+      <h2>Siz de Bu Yolculuğa Başlayın</h2>
+      <p>Ücretsiz keşif randevusu için hemen arayın.</p>
+      <a href="#">0312 000 00 00</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DESIGN 8: Social Proof Wall -->
+<!-- ============================================================ -->
+<div class="demo-wrap">
+  <div class="section-title">Tasarım 8 — Social Proof Wall</div>
+  <div class="section-desc">Yorumlar tasarımın kendisi: sosyal kanıt her yerde, masonry yorum duvarı, güven odaklı layout. Her bölüm müşteri memnuniyetini vurguluyor.</div>
+  <div class="demo t8">
+    <!-- Nav -->
+    <div class="t8-nav">
+      <div class="t8-nav-left">
+        <div class="t8-nav-logo">ÖzBulut</div>
+        <div class="t8-nav-badge">4.9 &#9733;</div>
+      </div>
+      <div class="t8-nav-links">
+        <a href="#">Hizmetler</a>
+        <a href="#">Yorumlar</a>
+        <a href="#">İletişim</a>
+      </div>
+    </div>
+    <!-- Hero -->
+    <div class="t8-hero">
+      <div class="t8-hero-mosaic">
+        <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <div class="t8-hero-content">
+        <div class="t8-hero-score">4.9</div>
+        <div class="t8-hero-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="t8-hero-subtitle">350+ Mutlu Müşteri</div>
+        <div class="t8-hero-desc">Ankara'nın en çok tercih edilen halı yıkama servisi</div>
+        <a href="#" class="t8-hero-btn">Ücretsiz Keşif Al</a>
+      </div>
+    </div>
+    <!-- Services with tabs -->
+    <div class="t8-services">
+      <div class="t8-tabs">
+        <div class="t8-tab active">Halı</div>
+        <div class="t8-tab">Koltuk</div>
+        <div class="t8-tab">Yorgan</div>
+        <div class="t8-tab">Perde</div>
+      </div>
+      <div class="t8-service-detail">
+        <div class="t8-service-info">
+          <h3>Halı Yıkama</h3>
+          <p>Her türlü halı için fabrika kalitesinde derinlemesine temizlik hizmeti. Özel deterjanlar, son teknoloji makineler ve profesyonel ekibimizle halılarınıza yeni bir hayat veriyoruz. Ücretsiz alım ve teslimat dahil.</p>
+        </div>
+        <div class="t8-service-reviews">
+          <div class="t8-mini-review">
+            <div class="t8-mini-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Beyaz halımızdaki lekeler tamamen çıktı, inanamadık!"</p>
+            <cite>— Mehmet K.</cite>
+          </div>
+          <div class="t8-mini-review">
+            <div class="t8-mini-review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p>"Çok hızlı ve kaliteli hizmet. Ertesi gün teslim ettiler."</p>
+            <cite>— Fatma S.</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Review Wall -->
+    <div class="t8-review-wall">
+      <div class="t8-review-wall-title">Müşterilerimiz Ne Diyor?</div>
+      <div class="t8-masonry">
+        <div class="t8-review-card">
+          <div class="t8-review-card-header">
+            <div class="t8-review-avatar">AH</div>
+            <div><strong>Ayşe H.</strong><br><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          </div>
+          <p>Halılarımız hiç bu kadar temiz olmamıştı. Kesinlikle tavsiye ediyorum. Çok profesyonel bir ekip.</p>
+        </div>
+        <div class="t8-review-card">
+          <div class="t8-review-card-header">
+            <div class="t8-review-avatar">MK</div>
+            <div><strong>Mehmet K.</strong><br><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          </div>
+          <p>3 halımızı yıkattık, hepsi mükemmel geldi.</p>
+        </div>
+        <div class="t8-review-card">
+          <div class="t8-review-card-header">
+            <div class="t8-review-avatar">FS</div>
+            <div><strong>Fatma S.</strong><br><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          </div>
+          <p>Sabah aldılar akşam getirdiler. Halılarımız tertemiz ve mis gibi kokuyor. Fiyatları da gayet uygun. Teşekkürler ÖzBulut!</p>
+        </div>
+        <div class="t8-review-card">
+          <div class="t8-review-card-header">
+            <div class="t8-review-avatar">EY</div>
+            <div><strong>Emre Y.</strong><br><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          </div>
+          <p>Koltuk yıkama hizmetlerini de denedik, çok memnunuz.</p>
+        </div>
+        <div class="t8-review-card">
+          <div class="t8-review-card-header">
+            <div class="t8-review-avatar">ZD</div>
+            <div><strong>Zeynep D.</strong><br><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          </div>
+          <p>Yıllardır aynı firmayı kullanıyoruz. Her seferinde aynı kaliteyi sunuyorlar. Güler yüzlü ekip, uygun fiyat.</p>
+        </div>
+        <div class="t8-review-card">
+          <div class="t8-review-card-header">
+            <div class="t8-review-avatar">AB</div>
+            <div><strong>Ali B.</strong><br><span>&#9733;&#9733;&#9733;&#9733;&#9734;</span></div>
+          </div>
+          <p>Genel olarak memnunum, teslimat biraz gecikti ama sonuç çok iyi.</p>
+        </div>
+        <div class="t8-review-card">
+          <div class="t8-review-card-header">
+            <div class="t8-review-avatar">SK</div>
+            <div><strong>Selin K.</strong><br><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          </div>
+          <p>Perdelerimizi de yıkattık, ütülenmiş geldi. Harika!</p>
+        </div>
+        <div class="t8-review-card">
+          <div class="t8-review-card-header">
+            <div class="t8-review-avatar">HT</div>
+            <div><strong>Hakan T.</strong><br><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+          </div>
+          <p>5 yıllık halımız ilk günkü gibi oldu. Çok teşekkür ederim.</p>
+        </div>
+      </div>
+    </div>
+    <!-- Stats Bar -->
+    <div class="t8-stats-bar">
+      <p>Son 7 Günde 23 Müşteriye Hizmet Verdik</p>
+    </div>
+    <!-- CTA -->
+    <div class="t8-cta-final">
+      <h2>Siz de Memnun Müşterilerimiz Arasına Katılın</h2>
+      <p>Ücretsiz keşif için hemen bizi arayın.</p>
+      <a href="#">0312 000 00 00</a>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>
